@@ -15,8 +15,8 @@ def login(c, user):
     return c.post("/login", data={"username": user, "password": portal.PASSWORD}, follow_redirects=True)
 
 
-def test_healthz_is_ok():
-    r = client().get("/healthz")
+def test_health_is_ok():
+    r = client().get("/health")
     assert r.status_code == 200
     assert r.get_json()["status"] == "ok"
 
